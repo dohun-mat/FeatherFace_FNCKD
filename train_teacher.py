@@ -5,13 +5,13 @@ import torch.optim as optim
 import torch.backends.cudnn as cudnn
 import argparse
 import torch.utils.data as data
-from data import WiderFaceDetection, detection_collate, preproc, cfg_mnet
+from data import WiderFaceDetection, detection_collate, preproc, cfg_mnet, cfg_re50
 from layers.modules import MultiBoxLoss
 from layers.functions.prior_box import PriorBox
 import time
 import datetime
 import math
-from models.retinaface import RetinaFace
+from models.retinaface import FeatherFace_mobilenet_v3_s
 import numpy as np
 from thop import profile
 from thop import clever_format
@@ -44,8 +44,11 @@ def calculate_flops(net,img_dim):
 if not os.path.exists(args.save_folder):
     os.mkdir(args.save_folder)
 cfg = None
-if args.network == "mobile0.25":
+if args.network == "mobile_v3_small":
     cfg = cfg_mnet
+# elif args.network == "resnet50":
+#     cfg = cfg_re50
+
 
 rgb_mean = (104, 117, 123) # bgr order
 num_classes = 2
@@ -63,9 +66,9 @@ gamma = args.gamma
 training_dataset = args.training_dataset
 save_folder = args.save_folder
 
-net = RetinaFace(cfg=cfg)
+net = FeatherFace_mobilenet_v3_s(cfg=cfg)
 print("Printing net...")
-calculate_flops(net, img_dim)
+# calculate_flops(net, img_dim)
 
 if args.resume_net is not None:
     print('Loading resume network...')

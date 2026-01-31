@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PyTorch (DDP=1)1434121",
+      "type": "debugpy",
+      "request": "launch",
+
+      // ✅ 콘다 env 파이썬 지정 (예: dhk 환경)
+      "python": "/home/dhkim/anaconda3/envs/dhk/bin/python",
+
+      // ✅ torchrun은 스크립트 이름이고, 모듈 실행은 다음을 사용
+      "module": "torch.distributed.run",
+      "args": [
+        "--standalone",
+        "--nproc_per_node=1",
+        "train_distill.py",
+        "--network", "mobile0.25",
+        "--trained_teacher_model", "./weights/resnet50_Final.pth"
+      ],
+
+      "cwd": "/data/dhk/FeatherFace_crossKD",
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "2"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "subProcess": true
+    }
+  ]
+}

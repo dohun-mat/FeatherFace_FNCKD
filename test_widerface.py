@@ -4,11 +4,11 @@ import argparse
 import torch
 import torch.backends.cudnn as cudnn
 import numpy as np
-from data import cfg_mnet
+from data import cfg_mnet, cfg_re50
 from layers.functions.prior_box import PriorBox
 from utils.nms.py_cpu_nms import py_cpu_nms
 import cv2
-from models.retinaface import RetinaFace
+from models.retinaface import FeatherFace_mobilenet
 from utils.box_utils import decode, decode_landm
 from utils.timer import Timer
 
@@ -72,15 +72,11 @@ if __name__ == '__main__':
     cfg = None
     if args.network == "mobile0.25":
         cfg = cfg_mnet
-    elif args.network == "resnet50":
-        cfg = cfg_re50
-    elif args.network == "efficient":
-        cfg = cfg_efficient
-   
-
+    # elif args.network == "resnet50":
+    #     cfg = cfg_re50
 
     # net and model
-    net = RetinaFace(cfg=cfg, phase = 'test')
+    net = FeatherFace_mobilenet(cfg=cfg, phase = 'test')
     net = load_model(net, args.trained_model, args.cpu)
     net.eval()
     print('Finished loading model!')
